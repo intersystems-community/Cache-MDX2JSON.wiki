@@ -10,7 +10,7 @@
 `samples` - целевая область, в которой находятся дэши/пивоты  
 
 ### Установка
-Подробно описана [здесь](https://github.com/intersystems-ru/Cache-MDX2JSON)
+Подробно описана [здесь](https://github.com/intersystems-ru/Cache-MDX2JSON).  Следуйте инструкции по [онлайн установке](https://github.com/intersystems-ru/Cache-MDX2JSON#installation) или [установке без доступа к фс сервера](https://github.com/intersystems-ru/Cache-MDX2JSON#installation-without-fs-access-to-server) или [оффлайн установке](https://github.com/intersystems-ru/Cache-MDX2JSON#offline-installation). Также есть [опциональные параметры установки](https://github.com/intersystems-ru/Cache-MDX2JSON#additional-installation-parameters).
 
 Особенности:
 - Установка должна производится пользователем с ролью `%All`
