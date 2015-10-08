@@ -1,62 +1,50 @@
-Это инструкция по установке и первоначальной настройке MDX2JSON до
-работоспособного состояния. Если что-то непонятно, [пишите](https://github.com/intersystems-ru/Cache-MDX2JSON/issues/new).
+This guide covers basic setup of MDX2JSON project and describes installation troubleshooting process.
+If something is unclear, please file an [issue](https://github.com/intersystems-ru/Cache-MDX2JSON/issues/new).
 
-### Используемые переменные
-`localhost:57772` - сервер:вебпорт  
-`mdx2json` - имя области, куда устанавливается проект  
-`/mdx2json` - имя веб-приложения  
-`web` - пользователь, созданный для работы с mdx2json  
-`_SYSTEM` - администратор с ролью %All  
-`samples` - целевая область, в которой находятся дэши/пивоты  
+### Variables
+`localhost:57772` - server:webport
+`mdx2json` - Namespace, where we would install MDX2JSON project  
+`/mdx2json` - Web application name
+`web` - пuser, with access to mdx2json  
+`_SYSTEM` - administrator with %All role  
+`samples` - target namespace with dashboards and pivots
 
-### Установка
-Подробно описана [здесь](https://github.com/intersystems-ru/Cache-MDX2JSON)
+### Basic setup
+Comprehensive description can be found [here](https://github.com/intersystems-ru/Cache-MDX2JSON). Follow [Installation](https://github.com/intersystems-ru/Cache-MDX2JSON#installation) or [Installation without fs access to server](https://github.com/intersystems-ru/Cache-MDX2JSON#installation-without-fs-access-to-server) or [Offline Installation](https://github.com/intersystems-ru/Cache-MDX2JSON#offline-installation) instructions. Note [additional installation parameters](https://github.com/intersystems-ru/Cache-MDX2JSON#additional-installation-parameters).
 
-Особенности:
-- Установка должна производится пользователем с ролью `%All`
-- Желательно производить установку в отдельную, несозданную область
-- Рекомендуется добавлять параметры `User` и `Password` при установке -
-тогда автоматически создастся пользователь с необходимыми правами
+Note:
+- Installation must be done by user with `%All` role
+- Installation into new, unexisting namespase (would be created during install automatically) is strongly preferable
+- Optional parameters `User` and `Password` would create user with all necessary roles, please use
 
-Если установщик завершился с ошибкой, скопируйте её и попробуйте
-произвести установку ещё раз. Если это не решило проблему, [сообщите](https://github.com/intersystems-ru/Cache-MDX2JSON/issues/new) об ошибке и выполнимте вручную [шаги](https://github.com/intersystems-ru/Cache-MDX2JSON#installation) по установке.
+On install fail copy error output and run install again. If the problem persists, create an [issue](https://github.com/intersystems-ru/Cache-MDX2JSON/issues/new) and do an install manually, use following [steps](https://github.com/intersystems-ru/Cache-MDX2JSON#installation).
 
-### Базовая проверка
-Откройте страницу `http://localhost:57772/mdx2json/Test?Debug`  
-[Пример вывода](https://github.com/intersystems-ru/Cache-MDX2JSON/wiki/Test-Debug-output)
+### Initial checks
+Open `http://localhost:57772/mdx2json/Test?Debug`  
+[Sample output](https://github.com/intersystems-ru/Cache-MDX2JSON/wiki/Test-Debug-output)
 
-Ошибки:
+Errors:
 
-- 401 - если браузер предлагает аутентифицироваться, сделайте это, иначе
-откройте страницу через REST клиент с хэдером аутентификации.
-Альтернативно оставьте в веб-приложении `/mdx2json` только метод
-аутентификации `Unauthenticated`
-- 403 - у пользователя нет прав на просмотр области `mdx2json`, добавьте
-- 404 - проверьте существование веб-приложения, правильность url
+- 401 - if your browser does not provide authentication box, use REST client and add Authorization header. Alternatively set only `Unauthenticated` access method in `/mdx2json` web app (and add required roles)
+- 403 - user does not have permissions to access `mdx2json` namespace
+- 404 - check that webapp exists and url is correct
 
-### Проверка прав доступа
-Откройте страницу `http://localhost:57772/mdx2json/Test?Debug`  
-Проверьте следующие разделы:
-- Раздел Mappings->Mapped содержит список областей, в которых доступен
-пакет mdx2json, проверьте наличие области `samples`, если её нет -
-добавьте маппинг вручную
-- Раздел Access: там должно быть 4 пункта, и к каждому должен быть
-доступ (значение 1), если где-то 0, то нужно дать доступ к этой
-таблице/процедуре
-- Раздел User: там должно быть ожидаемое вами значение `web`
+### Permissions check
+Open `http://localhost:57772/mdx2json/Test?Debug`  
+Check the following json properties
+- Mappings->Mapped contains namespace list, where mdx2json package is availible, check that `samples` namespace is there, add mapping manually, if not
+- Access: there must be 4 properties with 1 values, if something has 0 value add access to that procedure/table
+- User: there must be expected `web` user
 
-### Проверка прав доступа в целевой области
-Откройте страницу `http://localhost:57772/mdx2json/Test?Debug&Namespase=samples`
+### Permissions check in target namespace
+Open `http://localhost:57772/mdx2json/Test?Debug&Namespase=samples`
 
-- 403 - у пользователя нет прав на просмотр области `samples`, добавьте
-- Раздел Access: там должно быть 4 пункта, и к каждому должен быть
-доступ (значение 1), если где-то 0, то нужно дать доступ пользователю
-`web` к этой таблице/процедуре. Для каждой области доступ задаётся отдельно
+- 403 - user does not have permissions to access `samples` namespace
+- - Access: there must be 4 properties with 1 values, if something has 0 value add access to that procedure/table. This must be done for each namespace you want to access
 
-### Проверка доступа к кубу
+### Check cube access
+User `web` дmust have access to:
+- Cube fact table
+- Listing tables
 
-У пользователя `web` должен быть доступ к:
-- Факт-таблице куба
-- Таблицам листингов
-
-Если эти пункты выполнены, всё должно работать.
+If you followed all the steps, MDX2JSON must be in working order.
