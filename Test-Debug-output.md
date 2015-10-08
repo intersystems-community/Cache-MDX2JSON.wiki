@@ -1,3 +1,5 @@
+Here's sample output from /mdx2json/Test?Debug
+
 ```json
 {
 	"Access": {
@@ -108,4 +110,4 @@
 	"Status":"OK",
 	"User":"UnknownUser",
 	"Version":"2.0"
-}```
+}
