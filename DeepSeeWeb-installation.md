@@ -1,4 +1,4 @@
-## DeepSee Web Installation
+## Installation
 
 1. It is assumed that you already installed MDX2JSON api into mdx2json namespace and it works, if not please refer to [Readme](https://github.com/intersystems-ru/Cache-MDX2JSON) and [Installation Guide](https://github.com/intersystems-ru/Cache-MDX2JSON/wiki/Installation-Guide)
 2. Download latest available [release](https://github.com/intersystems-ru/DeepSeeWeb/releases) of DSW (zip file)
