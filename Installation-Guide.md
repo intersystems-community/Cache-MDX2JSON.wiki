@@ -47,4 +47,9 @@ User `web` дmust have access to:
 - Cube fact table
 - Listing tables
 
+### Check %SYS access
+User `web` (or web app) must have the following priveleges:
+- `%Admin_Secure:U` 
+- `%DB_CACHESYS:RW`
+
 If you followed all the steps, MDX2JSON must be in working order.
