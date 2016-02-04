@@ -33,7 +33,7 @@ Errors:
 Open `http://localhost:57772/mdx2json/Test?Debug`  
 Check the following json properties
 - Mappings->Mapped contains namespace list, where mdx2json package is availible, check that `samples` namespace is there, add mapping manually, if not
-- Roles - check that user can access namespace with dashboards (%DB_<DBName>), this can also be checked in User Portal
+- Roles - check that user can access namespace with dashboards (`%DB_<DBName>`), this can also be checked in User Portal
 - User: there must be expected `web` user
 
 ### Permissions check in target namespace
