@@ -33,23 +33,17 @@ Errors:
 Open `http://localhost:57772/mdx2json/Test?Debug`  
 Check the following json properties
 - Mappings->Mapped contains namespace list, where mdx2json package is availible, check that `samples` namespace is there, add mapping manually, if not
-- Access: there must be 4 properties with 1 values, if something has 0 value add access to that procedure/table
+- Roles - check that user can access namespace with dashboards (%DB_<DBName>), this can also be checked in User Portal
 - User: there must be expected `web` user
 
 ### Permissions check in target namespace
 Open `http://localhost:57772/mdx2json/Test?Debug&Namespase=samples`
 
-- 403 - user does not have permissions to access `samples` namespace
-- - Access: there must be 4 properties with 1 values, if something has 0 value add access to that procedure/table. This must be done for each namespace you want to access
+- 403 - user does not have permissions to access `samples` namespace.
 
 ### Check cube access
-User `web` дmust have access to:
+User `web` must have access to:
 - Cube fact table
 - Listing tables
-
-### Check %SYS access
-User `web` (or web app) must have the following priveleges:
-- `%Admin_Secure:U` 
-- `%DB_CACHESYS:RW`
 
 If you followed all the steps, MDX2JSON must be in working order.
